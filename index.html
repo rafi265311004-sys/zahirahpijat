@@ -336,4 +336,123 @@
         <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Reservasi Mudah</span>
         <h2 class="text-2xl md:text-3xl font-extrabold mt-1">Pesan Jadwal Zahirah Pijat</h2>
         <p class="text-stone-300 text-sm mt-2">
-          Isi data di bawah ini, lalu kirim otomatis ke WhatsApp untuk konf
+          Isi data di bawah ini, lalu kirim otomatis ke WhatsApp untuk konfirmasi jadwal langsung dengan <strong>Bapak Uki Rahmat Hidayat</strong>.
+        </p>
+      </div>
+
+      <form id="bookingForm" class="bg-white text-stone-800 rounded-2xl p-6 md:p-8 shadow-xl space-y-5">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900">
+          <strong>Catatan:</strong> Layanan ini <strong>100% khusus pelanggan pria</strong> dan sementara hanya melayani wilayah <strong>Kesugihan, Cilacap, dan Slarang</strong>. Untuk panggilan ke rumah, silakan cantumkan alamat jelas pada kolom lokasi.
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1.5">Nama Pemesan (Pria) *</label>
+            <input type="text" id="nama" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-emerald-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1.5">Pilih Paket Layanan *</label>
+            <select id="paketSelect" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-emerald-700 text-sm bg-white">
+              <option value="Pijat Capek & Pegal (90 Menit) - Rp 50.000">Pijat Capek &amp; Pegal (90 Menit) - Rp 50.000</option>
+              <option value="Pijat Badan + Kerokan (90 Menit) - Rp 60.000">Pijat Badan + Kerokan (90 Menit) - Rp 60.000</option>
+              <option value="Pijat Refleksi Kaki & Pinggang (90 Menit) - Rp 50.000">Pijat Refleksi Kaki &amp; Pinggang (90 Menit) - Rp 50.000</option>
+              <option value="Pijat Urut Intensif (120 Menit) - Rp 70.000">Pijat Urut Intensif (120 Menit) - Rp 70.000</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1.5">Hari / Tanggal &amp; Jam *</label>
+            <input type="text" id="jadwal" required placeholder="Contoh: Hari ini jam 19.30 WIB" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-emerald-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1.5">Tempat Pijat *</label>
+            <select id="tempat" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-emerald-700 text-sm bg-white">
+              <option value="Panggilan ke Rumah / Kos Pemesan">Panggilan ke Rumah / Kos Pemesan</option>
+              <option value="Datang Langsung ke Tempat Bapak Uki">Datang Langsung ke Tempat Bapak Uki</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-stone-700 mb-1.5">Alamat Lengkap (Kesugihan / Cilacap / Slarang) &amp; Keluhan Badan *</label>
+          <textarea id="alamat" rows="3" required placeholder="Tulis alamat rumah/kos di area Kesugihan, Cilacap, atau Slarang serta bagian badan yang pegal (misal: punggung kaku, masuk angin, kaki capek)..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-emerald-700 text-sm"></textarea>
+        </div>
+
+        <div class="pt-2 border-t border-stone-100 flex flex-col sm:flex-row gap-3">
+          <button type="submit" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-md text-sm">
+            Kirim Pesanan ke WhatsApp Bapak Uki
+          </button>
+          <button type="button" onclick="salinPesan()" class="bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold py-3.5 px-5 rounded-xl transition text-sm">
+            Salin Teks Pesanan
+          </button>
+        </div>
+
+        <p id="statusSalin" class="hidden text-center text-xs font-semibold text-emerald-700">
+          ✓ Format pesan pesanan berhasil disalin! Silakan tempel di WhatsApp Bapak Uki Rahmat Hidayat (0898-5610-614).
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone-950 text-stone-400 py-8 px-4 text-center text-xs">
+    <p class="font-bold text-stone-200 text-sm mb-1">Zahirah Pijat — Khusus Pelanggan Pria</p>
+    <p>Ditangani Langsung oleh Bapak Uki Rahmat Hidayat • WhatsApp: 0898-5610-614 • Mulai Rp 50.000 / 90 Menit</p>
+    <p class="mt-1 text-stone-500">Melayani Khusus Wilayah Kesugihan, Cilacap, dan Slarang (Area Kec. Kesugihan, Kab. Cilacap)</p>
+  </footer>
+
+  <script>
+    const NOMOR_WA_BAPAK = "628985610614";
+
+    function pilihPaket(namaPaket) {
+      const select = document.getElementById("paketSelect");
+      select.value = namaPaket;
+      document.getElementById("pesan").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function buatTeksPesan() {
+      const nama = document.getElementById("nama").value.trim() || "-";
+      const paket = document.getElementById("paketSelect").value;
+      const jadwal = document.getElementById("jadwal").value.trim() || "-";
+      const tempat = document.getElementById("tempat").value;
+      const alamat = document.getElementById("alamat").value.trim() || "-";
+
+      return (
+        `Assalamu'alaikum / Halo Bapak Uki Rahmat Hidayat, saya ingin pesan layanan *Zahirah Pijat (Khusus Pria)*:
+
+` +
+        `• *Nama:* ${nama}
+` +
+        `• *Paket:* ${paket}
+` +
+        `• *Jadwal:* ${jadwal}
+` +
+        `• *Lokasi:* ${tempat}
+` +
+        `• *Alamat & Keluhan:* ${alamat}
+
+` +
+        `Mohon info ketersediaan jadwalnya. Terima kasih.`
+      );
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const pesan = buatTeksPesan();
+      const url = `https://wa.me/${NOMOR_WA_BAPAK}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, "_blank");
+    });
+
+    function salinPesan() {
+      const pesan = buatTeksPesan();
+      navigator.clipboard.writeText(pesan).then(() => {
+        const status = document.getElementById("statusSalin");
+        status.classList.remove("hidden");
+        setTimeout(() => status.classList.add("hidden"), 4000);
+      });
+    }
+  </script>
+</body>
+</html>
